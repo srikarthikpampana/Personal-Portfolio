@@ -12,7 +12,7 @@ export function Journey() {
       <ol className="divide-y divide-border border-y border-border">
         {EXPERIENCE.map((item) => (
           <li key={item.company} className="py-10">
-            <div className="grid gap-5 md:grid-cols-[0.9fr_1.4fr] md:gap-10">
+            <div className="grid gap-5 md:grid-cols-[0.8fr_2fr] md:gap-10">
               <div>
                 <h3 className="text-2xl font-semibold">{item.role}</h3>
                 <p className="mt-2 font-medium text-primary">{item.company}</p>
@@ -25,12 +25,26 @@ export function Journey() {
               </div>
               <div>
                 <p className="text-lg leading-relaxed">{item.summary}</p>
-                <ul className="mt-4 list-disc space-y-2.5 pl-5 leading-relaxed marker:text-primary text-muted-foreground">
-                  {item.contributions.map((text) => (
-                    <li key={text}>{text}</li>
-                  ))}
-                </ul>
-                <div className="mt-5 flex flex-wrap gap-2">
+                {item.areas && (
+                  <dl className="mt-8 grid gap-x-10 gap-y-7 sm:grid-cols-2">
+                    {item.areas.map((area) => (
+                      <div key={area.title}>
+                        <dt className="font-semibold">{area.title}</dt>
+                        <dd className="mt-1.5 leading-relaxed text-muted-foreground">
+                          {area.text}
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                )}
+                {item.contributions.length > 0 && (
+                  <ul className="mt-4 list-disc space-y-2.5 pl-5 leading-relaxed marker:text-primary text-muted-foreground">
+                    {item.contributions.map((text) => (
+                      <li key={text}>{text}</li>
+                    ))}
+                  </ul>
+                )}
+                <div className="mt-7 flex flex-wrap gap-2">
                   {item.tags.map((tag) => (
                     <span
                       key={tag}

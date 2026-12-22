@@ -29,21 +29,62 @@ export const NAV_LINKS = [
   { href: "#contact", label: "Contact" },
 ];
 
-export const EXPERIENCE = [
+export type Experience = {
+  company: string;
+  role: string;
+  dates: string;
+  current: boolean;
+  summary: string;
+  areas?: { title: string; text: string }[];
+  contributions: string[];
+  tags: string[];
+};
+export const EXPERIENCE: Experience[] = [
   {
     company: "A3 Transforms",
     role: "DevOps Engineer",
     dates: "October 2025 – Present",
     current: true,
     summary:
-      "Building and operating AWS infrastructure, delivery pipelines, and AI-assisted security workflows.",
-    contributions: [
-      "Build and maintain GitHub Actions pipelines with OIDC-based AWS role assumption.",
-      "Design and maintain AWS infrastructure as code, container deployments, and application-specific access controls.",
-      "Provision and maintain MLOps infrastructure and model delivery pipelines.",
-      "Work on vulnerability remediation and contribute to multi-agent orchestration on Bedrock AgentCore.",
+      "I build the AWS infrastructure and pipelines our applications run on, and work on AI agents that help fix their vulnerabilities.",
+    areas: [
+      {
+        title: "CI/CD",
+        text: "Build and maintain GitHub Actions pipelines end to end. They sign in to AWS through OIDC, so no long-lived keys are stored.",
+      },
+      {
+        title: "Cloud infrastructure",
+        text: "Design and deploy AWS infrastructure with CDK across multiple applications, using reusable patterns for ECS services and tightly scoped IAM roles.",
+      },
+      {
+        title: "Security automation",
+        text: "Work on AI-assisted remediation that scans containers and applications, patches what it finds, and raises the fix as a pull request.",
+      },
+      {
+        title: "AI agents",
+        text: "Contribute to multi-agent orchestration built with Strands and deployed to Bedrock AgentCore.",
+      },
+      {
+        title: "MLOps",
+        text: "Provision SageMaker and MLflow infrastructure, and maintain a pipeline that trains, registers, deploys and tests models across environments.",
+      },
+      {
+        title: "Operations",
+        text: "Run applications on AWS, manage configuration for each environment, and debug deployment problems to keep releases moving.",
+      },
     ],
-    tags: ["AWS CDK", "GitHub Actions", "ECS", "Bedrock AgentCore"],
+    contributions: [],
+    tags: [
+      "AWS CDK",
+      "GitHub Actions",
+      "ECS",
+      "IAM",
+      "Docker",
+      "SageMaker",
+      "MLflow",
+      "Bedrock AgentCore",
+      "Strands",
+    ],
   },
   {
     company: "CSG Lab · IIITH",
@@ -52,7 +93,7 @@ export const EXPERIENCE = [
     current: false,
     summary: "Applied deep learning to a smart-city system for route planning and traffic control.",
     contributions: [
-      "Designed and applied models using Raspberry Pi, APIs, and VPS servers.",
+      "Designed and applied deep learning models on a real-time project using Raspberry Pi, APIs, and VPS servers.",
       "Optimized models for efficiency and practical deployment.",
     ],
     tags: ["Deep learning", "Raspberry Pi", "APIs", "VPS"],
@@ -65,7 +106,8 @@ export const EXPERIENCE = [
     summary:
       "Supported digital investigations, evidence preservation, and incident response documentation.",
     contributions: [
-      "Performed data recovery and log analysis using forensic and security tools.",
+      "Carried out data recovery, log analysis, and evidence preservation.",
+      "Used Autopsy, FTK, Burp Suite, and Wireshark for case analysis.",
       "Prepared forensic reports and documentation to support incident response.",
     ],
     tags: ["Autopsy", "FTK", "Wireshark", "Burp Suite"],
@@ -143,7 +185,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "DeepNet Guardian",
     category: "Personal project",
     description:
-      "A real-time network intrusion detection project combining live packet capture with custom LSTM models.",
+      "A real-time network intrusion detection project that spots port scans, DoS traffic, and web attacks using custom LSTM models.",
     contribution:
       "Built the detection framework, live capture, parallel execution, and automated model deployment workflow.",
     highlight: "Live capture · LSTM-based intrusion detection",
