@@ -76,6 +76,20 @@ assert.equal(
   404,
   "Unknown case study should return 404",
 );
+// The dev server omits security headers, so this only runs against a production build or the live site.
+const response = await page("/");
+if (process.argv.includes("--production")) {
+  const csp = response.headers.get("content-security-policy") ?? "";
+  const nonce = csp.match(/'nonce-([^']+)'/)?.[1];
+  assert(nonce, "Homepage needs a nonce-based Content-Security-Policy");
+  for (const [tag] of (await response.text()).matchAll(/<script\b[^>]*>/g))
+    assert(tag.includes(`nonce="${nonce}"`), `Script would be blocked by the policy: ${tag}`);
+  for (const path of ["/", "/resume.pdf"]) {
+    const { headers } = await page(path);
+    assert.equal(headers.get("x-content-type-options"), "nosniff", `nosniff missing on ${path}`);
+    assert.equal(headers.get("x-frame-options"), "DENY", `Framing allowed on ${path}`);
+  }
+}
 console.log(
   `Site checks passed: personal projects, separate professional experience, ${slugs.length} personal case studies, company case-study 404s, PDF resume, and SEO assets.`,
 );
