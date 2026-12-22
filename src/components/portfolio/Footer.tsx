@@ -7,7 +7,7 @@ export function Footer() {
         <p>
           © {new Date().getFullYear()} {PROFILE.name}
         </p>
-        <p className="font-mono text-xs">Secure by default · Built with care</p>
+        <p>Secure by default · Built with care</p>
       </div>
     </footer>
   );

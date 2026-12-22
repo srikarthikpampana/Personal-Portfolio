@@ -27,16 +27,16 @@ export function About() {
       title="An engineering foundation. A security mindset."
       description="I'm a DevOps Engineer at A3 Transforms, working across AWS infrastructure, CI/CD, MLOps, and AI-assisted vulnerability remediation. My background in digital forensics and applied deep learning shapes how I approach building and securing systems."
     >
-      <div className="grid gap-5 md:grid-cols-3">
+      <div className="grid gap-10 border-t border-border pt-10 md:grid-cols-3">
         {STRENGTHS.map((item) => (
-          <div key={item.title} className="rounded-xl border border-border p-6">
+          <div key={item.title}>
             <item.icon className="h-5 w-5 text-primary" />
-            <h3 className="mt-4 text-base font-semibold">{item.title}</h3>
-            <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+            <h3 className="mt-4 text-lg font-semibold">{item.title}</h3>
+            <p className="mt-2 leading-relaxed text-muted-foreground">{item.body}</p>
           </div>
         ))}
       </div>
-      <div className="mt-6 flex items-start gap-3 rounded-xl border border-border bg-secondary/30 p-5">
+      <div className="mt-12 flex items-start gap-4 rounded-2xl border border-border bg-card p-6">
         <GraduationCap className="h-5 w-5 shrink-0 text-primary" />
         <div>
           <p className="text-sm font-medium">

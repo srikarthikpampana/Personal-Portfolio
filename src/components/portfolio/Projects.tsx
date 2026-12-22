@@ -18,36 +18,16 @@ export function Projects() {
             key={work.slug}
             className="glass-card flex h-full flex-col overflow-hidden rounded-2xl"
           >
-            <div className="hero-aura relative overflow-hidden border-b border-primary/15 px-6 pt-6 pb-5 sm:px-7">
-              <div
-                className="grid-pattern pointer-events-none absolute inset-0"
-                aria-hidden="true"
-              />
-              <work.icon
-                className="pointer-events-none absolute -top-5 -right-5 h-28 w-28 text-primary/10"
-                aria-hidden="true"
-              />
-              <div className="relative flex items-center justify-between gap-3">
-                <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-primary/20 bg-primary/10">
-                  <work.icon className="h-5 w-5 text-primary" />
-                </span>
-                <p className="font-mono text-[11px] uppercase tracking-wider text-muted-foreground">
-                  {work.category}
-                </p>
-              </div>
-              <div className="relative mt-5">
-                <Architecture steps={work.architecture} compact />
-              </div>
+            <div className="border-b border-border bg-primary/[0.07] px-6 py-8 sm:px-8">
+              <Architecture steps={work.architecture} compact />
             </div>
-            <div className="flex flex-1 flex-col p-6 sm:p-7 sm:pt-5">
-              <h3 className="text-xl font-semibold">
+            <div className="flex flex-1 flex-col p-6 sm:p-8">
+              <h3 className="text-2xl font-semibold">
                 <Link to="/work/$slug" params={{ slug: work.slug }} className="hover:text-primary">
                   {work.title}
                 </Link>
               </h3>
-              <p className="mt-3 text-sm leading-relaxed text-muted-foreground">
-                {work.description}
-              </p>
+              <p className="mt-3 leading-relaxed text-muted-foreground">{work.description}</p>
               <p className="mt-4 text-sm font-medium text-primary">{work.highlight}</p>
               <div className="mt-5 flex flex-wrap gap-2">
                 {work.tools.map((tool) => (

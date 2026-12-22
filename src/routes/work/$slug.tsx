@@ -52,9 +52,7 @@ function CaseStudyPage() {
           Back to personal projects
         </Link>
         <header className="mt-6 max-w-3xl">
-          <p className="font-mono text-xs uppercase tracking-widest text-primary">
-            {study.category} · Case study
-          </p>
+          <p className="text-sm font-semibold text-primary">{study.category} · Case study</p>
           <h1 className="mt-4 text-3xl font-semibold leading-tight sm:text-5xl">{study.title}</h1>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground sm:text-lg">
             {study.description}

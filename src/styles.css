@@ -93,18 +93,12 @@
   --ring: oklch(0.6 0.13 235);
   --cyan: oklch(0.68 0.13 210);
   --cyan-foreground: oklch(0.18 0.03 250);
-  --surface-glass: color-mix(in oklab, oklch(1 0 0) 70%, transparent);
-  --gradient-hero:
-    radial-gradient(
-      70% 60% at 20% 0%,
-      color-mix(in oklab, var(--primary) 18%, transparent),
-      transparent 70%
-    ),
-    radial-gradient(
-      50% 50% at 90% 10%,
-      color-mix(in oklab, var(--cyan) 18%, transparent),
-      transparent 70%
-    );
+  --surface-glass: var(--card);
+  --gradient-hero: radial-gradient(
+    90% 75% at 50% -12%,
+    color-mix(in oklab, var(--primary) 26%, transparent),
+    transparent 100%
+  );
   --gradient-accent: linear-gradient(100deg, var(--primary), var(--cyan));
   --shadow-soft: 0 1px 2px oklch(0.2 0.03 250 / 0.06), 0 12px 40px -16px oklch(0.2 0.03 250 / 0.18);
   --shadow-glow:
@@ -128,18 +122,18 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.16 0.02 258);
+  --background: oklch(0.155 0.022 262);
   --foreground: oklch(0.965 0.006 250);
-  --card: oklch(0.21 0.025 258);
+  --card: oklch(0.2 0.026 262);
   --card-foreground: oklch(0.965 0.006 250);
   --popover: oklch(0.21 0.025 258);
   --popover-foreground: oklch(0.965 0.006 250);
-  --primary: oklch(0.68 0.16 250);
+  --primary: oklch(0.72 0.145 252);
   --primary-foreground: oklch(0.15 0.03 258);
   --secondary: oklch(0.26 0.03 258);
   --secondary-foreground: oklch(0.95 0.006 250);
   --muted: oklch(0.26 0.03 258);
-  --muted-foreground: oklch(0.72 0.025 255);
+  --muted-foreground: oklch(0.76 0.022 258);
   --accent: oklch(0.3 0.05 235);
   --accent-foreground: oklch(0.95 0.01 240);
   --destructive: oklch(0.65 0.2 22);
@@ -149,8 +143,8 @@
   --ring: oklch(0.7 0.13 220);
   --cyan: oklch(0.8 0.13 200);
   --cyan-foreground: oklch(0.16 0.03 250);
-  --surface-glass: color-mix(in oklab, oklch(0.28 0.03 258) 45%, transparent);
-  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.3), 0 20px 50px -24px oklch(0 0 0 / 0.7);
+  --surface-glass: var(--card);
+  --shadow-soft: 0 1px 2px oklch(0 0 0 / 0.25), 0 16px 32px -20px oklch(0 0 0 / 0.5);
   --grid-line: color-mix(in oklab, oklch(1 0 0) 6%, transparent);
   --chart-1: oklch(0.488 0.243 264.376);
   --chart-2: oklch(0.696 0.17 162.48);
@@ -215,7 +209,8 @@
   h2,
   h3 {
     font-family: var(--font-display);
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
   }
 
   :focus-visible {
@@ -257,7 +252,6 @@
 
 @utility glass-card {
   background: var(--surface-glass);
-  backdrop-filter: blur(14px);
   border: 1px solid var(--color-border);
   box-shadow: var(--shadow-soft);
   transition:
@@ -266,27 +260,57 @@
     box-shadow 0.3s ease;
 
   &:hover {
-    transform: translateY(-3px);
-    border-color: color-mix(in oklab, var(--primary) 45%, transparent);
-    box-shadow: var(--shadow-glow);
+    border-color: color-mix(in oklab, var(--primary) 50%, transparent);
   }
-}
-
-@utility gradient-text {
-  background: var(--gradient-accent);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
 }
 
 @utility hero-aura {
   background-image: var(--gradient-hero);
 }
 
-@utility grid-pattern {
-  background-image:
-    linear-gradient(var(--grid-line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
-  background-size: 56px 56px;
-  mask-image: radial-gradient(70% 60% at 50% 20%, black, transparent 85%);
+/* A signal that travels along each project's flow. */
+@utility flow-line {
+  position: relative;
+  height: 2px;
+  border-radius: 2px;
+  background: color-mix(in oklab, var(--primary) 28%, transparent);
+
+  &::after {
+    content: "";
+    position: absolute;
+    top: -3px;
+    left: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--primary);
+    animation: flow-travel 5s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  }
+}
+
+@keyframes flow-travel {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  8%,
+  88% {
+    opacity: 1;
+  }
+  96%,
+  100% {
+    left: calc(100% - 8px);
+    opacity: 0;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@utility rise-in {
+  animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }

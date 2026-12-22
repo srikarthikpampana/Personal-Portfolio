@@ -12,10 +12,9 @@ export function Resume() {
       description="My professional background, completed certifications, and current study priorities."
     >
       <div className="grid gap-6 lg:grid-cols-[0.9fr_1.2fr]">
-        <div className="rounded-2xl border border-primary/20 bg-primary/5 p-6 sm:p-8">
-          <p className="font-mono text-xs uppercase tracking-wider text-primary">Resume · PDF</p>
-          <h3 className="mt-4 text-2xl font-semibold">DevOps, with a security focus</h3>
-          <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
+        <div className="rounded-2xl border border-primary/30 bg-primary/10 p-6 sm:p-8">
+          <h3 className="text-2xl font-semibold">DevOps, with a security focus</h3>
+          <p className="mt-4 leading-relaxed text-muted-foreground">
             AWS infrastructure, CI/CD automation, MLOps, vulnerability remediation, and a foundation
             in digital forensics.
           </p>
@@ -33,7 +32,7 @@ export function Resume() {
             </Button>
           </div>
         </div>
-        <div className="rounded-2xl border border-border p-6 sm:p-8">
+        <div className="rounded-2xl border border-border bg-card p-6 sm:p-8">
           <h3 className="text-lg font-semibold">Completed certifications</h3>
           <ul className="mt-5 space-y-4">
             {CERTIFICATIONS.map((item) => (
