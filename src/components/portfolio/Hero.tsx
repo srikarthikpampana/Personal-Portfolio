@@ -91,7 +91,7 @@ export function Hero() {
               </span>
             </div>
           </div>
-          <div className="relative hidden rounded-2xl border border-primary/20 bg-card/70 p-5 shadow-[var(--shadow-soft)] sm:p-7 lg:block">
+          <div className="relative rounded-2xl border border-primary/20 bg-card/70 p-5 shadow-[var(--shadow-soft)] sm:p-7">
             <div className="flex items-center justify-between border-b border-border pb-4">
               <p className="font-mono text-xs uppercase tracking-[0.18em] text-primary">
                 Engineering focus
