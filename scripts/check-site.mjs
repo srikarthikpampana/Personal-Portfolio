@@ -15,7 +15,7 @@ const companySlugs = [
 ];
 assert.deepEqual(
   slugs,
-  ["deepnet-guardian", "gcp-ctfd-deployment"],
+  ["secureship", "deepnet-guardian", "gcp-ctfd-deployment"],
   "Only personal projects should have public case studies",
 );
 async function page(path) {
@@ -27,6 +27,7 @@ const home = await (await page("/")).text();
 for (const text of [
   "Sri Karthik Pampana",
   "A3 Transforms",
+  "SecureShip",
   "DeepNet Guardian",
   "Cyber Rakshak Org",
 ])

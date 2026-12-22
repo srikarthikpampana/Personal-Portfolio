@@ -180,6 +180,50 @@ export type CaseStudy = {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
+    slug: "secureship",
+    icon: ShieldCheck,
+    title: "SecureShip",
+    category: "Personal project",
+    description:
+      "Takes a security finding all the way to a tested fix. It reads scanner reports, works out a safe upgrade, tests it in a sandbox, and opens a pull request only when every check passes.",
+    contribution:
+      "Designed and built the API, remediation worker, sandbox, GitHub integration, and dashboard as an independent project.",
+    highlight: "Load tested with 248,000 findings and zero errors",
+    tools: [
+      "Python",
+      "FastAPI",
+      "PostgreSQL",
+      "Celery",
+      "Redis",
+      "Docker",
+      "Next.js",
+      "Trivy",
+      "Semgrep",
+      "Checkov",
+      "GitHub Actions",
+    ],
+    problem:
+      "Scanners produce long lists of vulnerabilities, but finding a fix that doesn't break the application is still slow manual work.",
+    approach:
+      "SecureShip collects and deduplicates findings, then ranks them by severity, known exploitation, and likelihood of attack. For dependency and container findings it prepares an upgrade, runs the application's tests in a disposable sandbox, and scans again. If anything fails, it escalates to a person instead of proposing a broken fix.",
+    outcome:
+      "A working platform that covers Python, Node, Go, and Java dependencies as well as container images. It is under active development.",
+    validation:
+      "Backend, dashboard, and end-to-end tests cover the workflow. In a local load test on one laptop, it ingested 248,000 findings across 500 repositories with no errors, and 95% of findings-list requests finished within 323 ms.",
+    decisions: [
+      "The AI only advises. Patches come from fixed rules, so model output is never applied as code.",
+      "Untrusted code runs in a sandbox with no credentials and restricted network access.",
+      "Nothing is pushed to the main branch. A person reviews and merges every fix.",
+      "A finding counts as fixed only when a later scan no longer reports it.",
+    ],
+    architecture: [
+      { label: "Scan", detail: "Findings from CI" },
+      { label: "Prioritise", detail: "Rank by real risk" },
+      { label: "Test the fix", detail: "Disposable sandbox" },
+      { label: "Pull request", detail: "A person reviews" },
+    ],
+  },
+  {
     slug: "deepnet-guardian",
     icon: Network,
     title: "DeepNet Guardian",

@@ -10,13 +10,13 @@ export function Projects() {
       id="projects"
       eyebrow="Personal projects"
       title="Projects I've built independently"
-      description="My own work in network intrusion detection and cloud deployment."
+      description="My own work in vulnerability remediation, intrusion detection, and cloud deployment."
     >
       <div className="grid gap-5 md:grid-cols-2">
-        {CASE_STUDIES.map((work) => (
+        {CASE_STUDIES.map((work, index) => (
           <article
             key={work.slug}
-            className="glass-card flex h-full flex-col overflow-hidden rounded-2xl"
+            className={`glass-card flex h-full flex-col overflow-hidden rounded-2xl ${index === 0 ? "md:col-span-2" : ""}`}
           >
             <div className="border-b border-border bg-primary/[0.07] px-6 py-8 sm:px-8">
               <Architecture steps={work.architecture} compact />
@@ -27,7 +27,9 @@ export function Projects() {
                   {work.title}
                 </Link>
               </h3>
-              <p className="mt-3 leading-relaxed text-muted-foreground">{work.description}</p>
+              <p className="mt-3 max-w-2xl leading-relaxed text-muted-foreground">
+                {work.description}
+              </p>
               <p className="mt-4 text-sm font-medium text-primary">{work.highlight}</p>
               <div className="mt-5 flex flex-wrap gap-2">
                 {work.tools.map((tool) => (

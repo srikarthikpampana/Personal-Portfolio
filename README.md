@@ -36,4 +36,4 @@ It checks the homepage, personal case-study routes, PDF response, social-preview
 - `public/resume.pdf`: supplied resume, served by every resume button.
 - `public/sitemap.xml`: homepage and case-study URLs. Update when adding case studies.
 
-Experience dates, education, completed certifications, and personal projects follow the supplied resume. Professional experience contains high-level role responsibilities. Company code, internal architecture, and detailed company case-study pages are excluded. Public case studies are limited to personal projects: DeepNet Guardian and the GCP CTFd deployment. Add public repository links and performance measurements only when verified.
+Experience dates, education, completed certifications, and personal projects follow the supplied resume. Professional experience contains high-level role responsibilities. Company code, internal architecture, and detailed company case-study pages are excluded. Public case studies are limited to personal projects: SecureShip, DeepNet Guardian and the GCP CTFd deployment. Add public repository links and performance measurements only when verified.
